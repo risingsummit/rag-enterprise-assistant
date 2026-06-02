@@ -35,6 +35,10 @@ python -m http.server 8765
 
 Then visit `http://127.0.0.1:8765`.
 
+## Deployment
+
+The static showcase is deployed automatically to GitHub Pages from `main` with GitHub Actions.
+
 ## How It Works
 
 Northstar keeps its retrieval loop intentionally lightweight for a zero-setup portfolio demo:
