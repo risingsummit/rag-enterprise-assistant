@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Northstar Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">N</div>
+          <div>
+            <strong>Northstar</strong>
+            <span>INTELLIGENCE</span>
+          </div>
+        </div>
+
+        <button id="newThread" class="new-thread" type="button">
+          <span>+</span> New inquiry
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <button class="nav-item active" type="button">
+            <svg viewBox="0 0 24 24"><path d="M5 5h14v11H8l-3 3V5Z"/></svg>
+            Assistant
+          </button>
+          <button class="nav-item" type="button">
+            <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg>
+            Knowledge base
+            <span id="navDocCount" class="nav-count">8</span>
+          </button>
+          <button class="nav-item" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 20v-6M12 10V4M4 12h6M14 12h6"/></svg>
+            Connectors
+          </button>
+        </nav>
+
+        <section class="thread-section">
+          <p class="side-label">RECENT INQUIRIES</p>
+          <button class="thread active" type="button">
+            <span>Vendor renewal exposure</span>
+            <small>Today</small>
+          </button>
+          <button class="thread" type="button">
+            <span>Q4 security review</span>
+            <small>Yesterday</small>
+          </button>
+          <button class="thread" type="button">
+            <span>Remote work policy</span>
+            <small>May 29</small>
+          </button>
+        </section>
+
+        <div class="sidebar-footer">
+          <button id="openSettings" class="profile-button" type="button">
+            <span class="avatar">AM</span>
+            <span>
+              <strong>Alex Morgan</strong>
+              <small>Enterprise workspace</small>
+            </span>
+            <span class="more">•••</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-column">
+        <header class="topbar">
+          <div>
+            <p class="kicker">ASSISTANT / PROCUREMENT</p>
+            <h1 id="threadTitle">Vendor renewal exposure</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" type="button" aria-label="Share inquiry">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M5 12v7h14v-7"/></svg>
+            </button>
+            <button class="icon-button" type="button" aria-label="More options">•••</button>
+          </div>
+        </header>
+
+        <section id="chat" class="chat" aria-live="polite">
+          <div class="welcome">
+            <span class="welcome-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 3 14.7 9.3 21 12l-6.3 2.7L12 21l-2.7-6.3L3 12l6.3-2.7L12 3Z"/></svg>
+            </span>
+            <p class="kicker">GROUNDED ENTERPRISE SEARCH</p>
+            <h2>Ask across every source.<br>Trace every answer.</h2>
+            <p>Northstar searches policies, contracts, reports, and internal knowledge to deliver answers with precise citations.</p>
+            <div class="suggestions">
+              <button class="suggestion" type="button">Which vendor contracts need attention this quarter?</button>
+              <button class="suggestion" type="button">Summarize our remote access requirements.</button>
+              <button class="suggestion" type="button">What are the critical findings from the security audit?</button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="composer-wrap">
+          <div class="composer">
+            <textarea id="questionInput" rows="1" placeholder="Ask a question across your knowledge base..." aria-label="Ask a question"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-tools">
+                <button id="scopeButton" class="scope-button" type="button">
+                  <svg viewBox="0 0 24 24"><path d="M12 3 4 7l8 4 8-4-8-4ZM4 12l8 4 8-4M4 17l8 4 8-4"/></svg>
+                  All sources
+                </button>
+                <span class="privacy"><span></span>Private workspace</span>
+              </div>
+              <button id="askButton" class="ask-button" type="button" aria-label="Submit question">
+                <svg viewBox="0 0 24 24"><path d="m5 12 14-7-5 14-2.3-5.7L5 12Zm6.7 1.3L19 5"/></svg>
+              </button>
+            </div>
+          </div>
+          <p class="disclaimer">Answers are generated from your indexed sources. Verify critical details against the original documents.</p>
+        </footer>
+      </main>
+
+      <aside class="evidence-panel">
+        <header class="evidence-header">
+          <div>
+            <p class="kicker">KNOWLEDGE BASE</p>
+            <h2>Source library</h2>
+          </div>
+          <button id="addSource" class="add-source" type="button">+ Add</button>
+          <input id="fileInput" type="file" multiple accept=".txt,.md,.csv,.json,.html">
+        </header>
+
+        <label class="source-search">
+          <svg viewBox="0 0 24 24"><path d="m20 20-4.5-4.5M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+          <input id="sourceFilter" type="search" placeholder="Search sources">
+        </label>
+
+        <div class="library-meta">
+          <span><strong id="sourceCount">8</strong> sources indexed</span>
+          <span class="sync-dot"><i></i> Synced</span>
+        </div>
+
+        <div id="sourceList" class="source-list"></div>
+      </aside>
+    </div>
+
+    <dialog id="sourceDialog">
+      <div class="dialog-header">
+        <div>
+          <p id="dialogType" class="kicker">SOURCE PREVIEW</p>
+          <h2 id="dialogTitle">Document</h2>
+        </div>
+        <button id="closeDialog" class="icon-button" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="dialogMeta" class="dialog-meta"></div>
+      <div id="dialogContent" class="dialog-content"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
